@@ -1659,7 +1659,7 @@ function initTestimonialsSection() {
 }
 
 /* ==========================================================================
-   9. CONTACT FORM TOPIC SELECTOR & FORMSUBMIT AJAX SUBMISSION
+   9. CONTACT FORM TOPIC SELECTOR & WEB3FORMS AJAX SUBMISSION
    ========================================================================== */
 
 function initContactForm() {
@@ -1670,10 +1670,11 @@ function initContactForm() {
   const feedback = document.getElementById("contactFormFeedback");
   const selectedServiceInput = document.getElementById("selectedServiceInput");
 
-  // Production contact configuration
+  // Production contact configuration (Web3Forms public form access key)
   const CONTACT_RECEIVER_EMAIL = window.NEXEIO_CONTACT_EMAIL || "sadekiyounes@gmail.com";
   const WHATSAPP_URL = "https://wa.me/213699060399";
-  const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_RECEIVER_EMAIL}`;
+  const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+  const WEB3FORMS_ACCESS_KEY = window.NEXEIO_WEB3FORMS_KEY || "5f257eda-902a-473e-8107-5748e2d3f57c";
   // Optional n8n CRM automation webhook (configure window.NEXEIO_N8N_WEBHOOK to enable)
   const N8N_WEBHOOK_URL = window.NEXEIO_N8N_WEBHOOK || "";
 
@@ -1722,20 +1723,20 @@ function initContactForm() {
       if (submitText) submitText.textContent = "Sending...";
 
       const payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New NEXEIO Inquiry — ${selectedService}`,
+        from_name: "NEXEIO Website",
+        replyto: email,
         selected_service: selectedService,
         name,
         email,
         phone,
         message,
-        _subject: `New NEXEIO Inquiry — ${selectedService}`,
-        _replyto: email,
-        _template: "table",
-        _captcha: "false",
-        _honey: ""
+        botcheck: ""
       };
 
       try {
-        const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -1744,8 +1745,9 @@ function initContactForm() {
           body: JSON.stringify(payload)
         });
 
-        if (!response.ok) {
-          throw new Error(`FormSubmit returned HTTP ${response.status}`);
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result.success === false) {
+          throw new Error(result.message || `Web3Forms returned HTTP ${response.status}`);
         }
 
         // Optional non-blocking n8n CRM webhook forward
