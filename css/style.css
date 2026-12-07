@@ -3136,7 +3136,7 @@ a.contact-info-pill:hover {
     top: calc(100% + 10px);
     left: 0;
     right: 0;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 250, 245, 0.78) 100%);
+    background: linear-gradient(145deg, rgba(255, 253, 250, 0.97) 0%, rgba(250, 245, 240, 0.95) 100%);
     backdrop-filter: blur(20px) saturate(185%);
     -webkit-backdrop-filter: blur(20px) saturate(185%);
     padding: 20px 22px;
@@ -3647,7 +3647,7 @@ body.nexeio-loading { overflow: hidden; }
 }
 .site-header .header-pill-bar,
 .site-header.scrolled .header-pill-bar {
-  background: linear-gradient(135deg, rgba(255,255,255,.34) 0%, rgba(255,250,245,.14) 52%, rgba(255,255,255,.24) 100%) !important;
+  background: linear-gradient(135deg, rgba(255,253,250,.86) 0%, rgba(255,250,245,.78) 52%, rgba(255,253,250,.84) 100%) !important;
   -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
   backdrop-filter: blur(26px) saturate(190%) !important;
   border: 1px solid rgba(255,255,255,.72) !important;
