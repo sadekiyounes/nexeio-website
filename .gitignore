@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+# Exclude unused raw unoptimized PNG exports
+assets/images/cloud-1.png
+assets/images/cloud-2.png
+assets/images/clouds-main.png
+assets/images/hero-mountain.png
+assets/images/about-laptop.png
+assets/images/nexeio-icon.png
