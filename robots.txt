@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nexio.com/sitemap.xml
+Sitemap: https://nexeio.com/sitemap.xml
