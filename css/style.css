@@ -259,8 +259,19 @@ section[id] {
   color: var(--obsidian);
   text-decoration: none;
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   flex-shrink: 0;
+}
+
+.brand-logo-img {
+  display: block;
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+}
+
+.footer-logo-img {
+  height: 26px;
 }
 
 .brand-logo .x-orange,
@@ -3122,6 +3133,9 @@ a.contact-info-pill:hover {
   }
   .brand-logo {
     font-size: 1.32rem;
+  }
+  .brand-logo-img {
+    height: 20px;
   }
   .nav-sep,
   .btn-header,
