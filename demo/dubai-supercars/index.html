@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUBAI EXOTICS — Luxury Sports Car Rental Showcase | Crafted by NEXEIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#09090B; --surf:#131316; --surf2:#1A1A1F; --ivory:#F5F2EB;
+      --muted:#9E988E; --ember:#FF5A1F; --gold:#D4A359; --border:rgba(255,255,255,0.1);
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--ivory); font-family:'Plus Jakarta Sans',sans-serif; line-height:1.55; overflow-x:hidden; }
+    ::selection { background:var(--ember); color:#FFF; }
+    img { display:block; max-width:100%; }
+
+    nav {
+      position:fixed; top:16px; left:50%; transform:translateX(-50%);
+      width:min(1220px, calc(100% - 28px)); z-index:90;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:13px 22px; background:rgba(12,12,15,0.72); backdrop-filter:blur(18px);
+      border:1px solid var(--border); border-radius:999px;
+    }
+    .logo { font-family:'Cormorant Garamond',serif; font-size:23px; font-weight:700; letter-spacing:0.14em; color:#FFF; text-decoration:none; }
+    .logo span { color:var(--ember); }
+    .nav-links { display:flex; gap:26px; list-style:none; }
+    .nav-links a { color:#CFC9BE; text-decoration:none; font-size:13px; font-weight:600; }
+    .nav-links a:hover { color:var(--gold); }
+    .btn-ember {
+      background:linear-gradient(135deg, var(--ember), #D94814); color:#FFF; border:none;
+      padding:10px 20px; border-radius:999px; font-size:12.5px; font-weight:700;
+      text-decoration:none; cursor:pointer; box-shadow:0 8px 24px rgba(255,90,31,0.3);
+    }
+    .btn-ghost {
+      background:rgba(255,255,255,0.06); color:var(--ivory); border:1px solid rgba(255,255,255,0.18);
+      padding:10px 20px; border-radius:999px; font-size:12.5px; font-weight:600;
+      text-decoration:none; cursor:pointer;
+    }
+
+    .hero {
+      position:relative; min-height:96vh; display:flex; align-items:flex-end;
+      padding:120px 6vw 64px; overflow:hidden;
+    }
+    .hero-img {
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+      filter:sepia(10%) contrast(1.08) brightness(0.75);
+      transform:scale(1.03);
+    }
+    .hero-grad {
+      position:absolute; inset:0;
+      background:linear-gradient(90deg, rgba(9,9,11,0.92) 0%, rgba(9,9,11,0.55) 55%, rgba(9,9,11,0.2) 100%),
+                 linear-gradient(180deg, rgba(9,9,11,0.35) 0%, rgba(9,9,11,0.98) 100%);
+    }
+    .hero-inner {
+      position:relative; z-index:2; max-width:1220px; width:100%; margin:0 auto;
+      display:grid; grid-template-columns:1.2fr 0.8fr; gap:40px; align-items:end;
+    }
+    .pill {
+      display:inline-flex; align-items:center; gap:8px; background:rgba(212,163,89,0.14);
+      border:1px solid rgba(212,163,89,0.38); color:var(--gold); padding:6px 14px;
+      border-radius:999px; font-size:11.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+      margin-bottom:18px;
+    }
+    h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(46px, 6vw, 80px); line-height:0.98; font-weight:600; margin-bottom:18px; }
+    h1 em { color:var(--ember); font-style:italic; }
+    .hero p { color:#CBC5BA; font-size:16px; max-width:520px; margin-bottom:26px; }
+    .stats {
+      background:rgba(16,16,20,0.72); backdrop-filter:blur(20px); border:1px solid var(--border);
+      border-radius:20px; padding:24px; display:grid; grid-template-columns:repeat(2,1fr); gap:18px;
+    }
+    .stats strong { display:block; font-family:'Cormorant Garamond',serif; font-size:34px; color:#FFF; line-height:1; }
+    .stats strong span { color:var(--ember); }
+    .stats small { color:var(--muted); font-size:12px; }
+
+    section { padding:86px 6vw; }
+    .container { max-width:1220px; margin:0 auto; }
+    .head-row { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; margin-bottom:36px; }
+    .sec-title { font-family:'Cormorant Garamond',serif; font-size:clamp(34px, 4vw, 52px); line-height:1.05; }
+    .sec-title em { color:var(--gold); font-style:italic; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; }
+    .f-btn {
+      background:var(--surf); border:1px solid var(--border); color:var(--muted);
+      padding:9px 16px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer;
+    }
+    .f-btn.active { background:var(--ember); color:#FFF; border-color:var(--ember); }
+
+    .fleet-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; }
+    .car-card {
+      background:var(--surf); border:1px solid var(--border); border-radius:20px;
+      overflow:hidden; display:flex; flex-direction:column; transition:transform 0.25s, border-color 0.25s;
+    }
+    .car-card:hover { transform:translateY(-4px); border-color:rgba(212,163,89,0.45); }
+    .car-img { height:200px; width:100%; object-fit:cover; filter:sepia(8%) contrast(1.06); }
+    .car-body { padding:20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .car-tag { font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:0.12em; font-weight:700; }
+    .car-name { font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:700; color:#FFF; line-height:1.1; }
+    .car-specs { font-size:12.5px; color:var(--muted); }
+    .car-foot {
+      margin-top:auto; padding-top:12px; border-top:1px solid var(--border);
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .price strong { font-size:20px; color:#FFF; }
+    .price small { display:block; font-size:11px; color:var(--muted); }
+
+    .calc-section { background:var(--surf); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .calc-box {
+      background:#0E0E11; border:1px solid rgba(212,163,89,0.3); border-radius:24px;
+      padding:34px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:center;
+    }
+    label { display:block; font-size:13px; color:var(--muted); margin-bottom:8px; }
+    select, input[type="range"] { width:100%; margin-bottom:20px; }
+    select {
+      background:var(--surf2); color:#FFF; border:1px solid var(--border);
+      padding:12px 14px; border-radius:12px; font-size:14px; font-weight:600;
+    }
+    input[type="range"] { accent-color:var(--ember); }
+    .quote-panel {
+      background:var(--surf); border:1px solid var(--border); border-radius:18px; padding:24px;
+    }
+    .q-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:14px; }
+    .q-row:last-of-type { border-bottom:none; }
+    .q-total { font-family:'Cormorant Garamond',serif; font-size:38px; color:var(--gold); font-weight:700; margin:12px 0 16px; }
+
+    footer {
+      padding:36px 6vw; display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:14px; font-size:13px; color:var(--muted);
+    }
+    footer strong { color:var(--gold); }
+
+    @media (max-width: 900px) {
+      .nav-links { display:none; }
+      .hero-inner, .calc-box { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="logo">DUBAI <span>EXOTICS</span></a>
+    <ul class="nav-links">
+      <li><a href="#fleet">The Fleet</a></li>
+      <li><a href="#calculator">Instant Quote</a></li>
+    </ul>
+    <a href="#calculator" class="btn-ember">Book on WhatsApp</a>
+  </nav>
+
+  <header class="hero">
+    <img src="assets/hero-car.jpg" alt="Luxury Sports Car in Dubai" class="hero-img" />
+    <div class="hero-grad"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="pill">★★★★★ 5.0 Rated in Dubai • Zero Deposit Options • 30-Min Delivery</div>
+        <h1>Drive Dubai's Most <em>Iconic Supercars</em>.</h1>
+        <p>Browse real-time availability, transparent daily AED rates, and book your supercar in 10 seconds directly on WhatsApp — delivered to your hotel or DXB Airport.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#fleet" class="btn-ember" style="padding:13px 26px; font-size:14px;">Explore Fleet →</a>
+          <a href="#calculator" class="btn-ghost" style="padding:13px 24px; font-size:14px;">Instant Price Quote</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div><strong>30<span>min</span></strong><small>Hotel &amp; DXB Delivery</small></div>
+        <div><strong>0<span> AED</span></strong><small>No-Deposit Options</small></div>
+        <div><strong>24<span>/7</span></strong><small>WhatsApp AI Concierge</small></div>
+        <div><strong>5.0<span>★</span></strong><small>Verified Dubai Clients</small></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="fleet">
+    <div class="container">
+      <div class="head-row">
+        <div>
+          <div class="pill" style="margin-bottom:10px;">Curated Dubai Fleet</div>
+          <h2 class="sec-title">Select Your <em>Machine</em>.</h2>
+        </div>
+        <div class="filters">
+          <button class="f-btn active" onclick="filterCars('all', this)">All Cars</button>
+          <button class="f-btn" onclick="filterCars('supercar', this)">Supercars</button>
+          <button class="f-btn" onclick="filterCars('suv', this)">Luxury SUVs</button>
+        </div>
+      </div>
+
+      <div class="fleet-grid" id="fleetGrid"></div>
+    </div>
+  </section>
+
+  <section class="calc-section" id="calculator">
+    <div class="container">
+      <div class="calc-box">
+        <div>
+          <div class="pill" style="margin-bottom:12px;">Instant Booking Estimator</div>
+          <h2 class="sec-title" style="margin-bottom:18px;">Lock Your <em>Dubai Dates</em>.</h2>
+          <label for="carSelect">Choose Vehicle</label>
+          <select id="carSelect" onchange="updateQuote()">
+            <option value="3200">Lamborghini Huracán EVO — AED 3,200 / day</option>
+            <option value="2600">Porsche 911 GT3 — AED 2,600 / day</option>
+            <option value="3800">Ferrari F8 Tributo — AED 3,800 / day</option>
+            <option value="1800">Mercedes-AMG G63 — AED 1,800 / day</option>
+          </select>
+
+          <label>Rental Duration: <strong id="daysLbl" style="color:#FFF;">3 Days</strong></label>
+          <input type="range" id="daysIn" min="1" max="14" value="3" oninput="updateQuote()" />
+        </div>
+
+        <div class="quote-panel">
+          <div class="q-row"><span>Delivery (Hotel / DXB)</span><strong style="color:var(--gold);">Complimentary</strong></div>
+          <div class="q-row"><span>Insurance &amp; 250 km/day</span><strong>Included</strong></div>
+          <div class="q-row"><span>WhatsApp Confirmation</span><strong style="color:var(--ember);">Instant (&lt; 30 sec)</strong></div>
+          <div class="q-total" id="totalAed">AED 9,600</div>
+          <button class="btn-ember" style="width:100%; padding:14px; font-size:14px;" onclick="alert('In production, this opens WhatsApp pre-filled with the exact car, days, and total AED price!')">Confirm Instantly on WhatsApp →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Dubai Luxury Fleet Showcase Concept</span>
+    <span>Designed &amp; Built by <strong>NEXEIO</strong> • Build. Automate. Grow.</span>
+  </footer>
+
+  <script>
+    var cars = [
+      { name: "Lamborghini Huracán EVO", cat: "supercar", price: 3200, specs: "V10 • 640 HP • 0-100 in 2.9s", img: "assets/lambo.jpg" },
+      { name: "Porsche 911 GT3", cat: "supercar", price: 2600, specs: "Flat-6 • 510 HP • Track Spec", img: "assets/porsche.jpg" },
+      { name: "Ferrari F8 Tributo", cat: "supercar", price: 3800, specs: "V8 Twin-Turbo • 710 HP", img: "assets/hero-car.jpg" },
+      { name: "Mercedes-AMG G63", cat: "suv", price: 1800, specs: "V8 Biturbo • VIP Chauffeur Ready", img: "assets/suv.jpg" }
+    ];
+
+    function renderFleet(filter) {
+      var grid = document.getElementById('fleetGrid');
+      grid.innerHTML = '';
+      cars.filter(function(c) { return filter === 'all' || c.cat === filter; }).forEach(function(c) {
+        var card = document.createElement('div');
+        card.className = 'car-card';
+        card.innerHTML =
+          '<img src="' + c.img + '" alt="' + c.name + '" class="car-img" />' +
+          '<div class="car-body">' +
+            '<div class="car-tag">' + (c.cat === 'supercar' ? 'Supercar • No Deposit' : 'Luxury SUV • VIP') + '</div>' +
+            '<div class="car-name">' + c.name + '</div>' +
+            '<div class="car-specs">' + c.specs + '</div>' +
+            '<div class="car-foot">' +
+              '<div class="price"><strong>AED ' + c.price.toLocaleString() + '</strong><small>per day</small></div>' +
+              '<a href="#calculator" class="btn-ember" style="padding:8px 14px; font-size:12px;">Book Now</a>' +
+            '</div>' +
+          '</div>';
+        grid.appendChild(card);
+      });
+    }
+
+    function filterCars(f, btn) {
+      document.querySelectorAll('.f-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderFleet(f);
+    }
+
+    function updateQuote() {
+      var rate = Number(document.getElementById('carSelect').value);
+      var days = Number(document.getElementById('daysIn').value);
+      document.getElementById('daysLbl').textContent = days + (days === 1 ? ' Day' : ' Days');
+      document.getElementById('totalAed').textContent = 'AED ' + (rate * days).toLocaleString();
+    }
+
+    renderFleet('all');
+    updateQuote();
+  </script>
+</body>
+</html>
