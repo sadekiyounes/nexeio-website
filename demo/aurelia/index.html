@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA RESIDENCES — Interactive Luxury Showcase | Crafted by NEXEIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #0A0A0B;
+      --obsidian-2: #121215;
+      --obsidian-3: #1A191D;
+      --ivory: #F4F0E8;
+      --ivory-2: #EBE5D9;
+      --ink: #121110;
+      --muted-dark: #A69F93;
+      --muted-light: #5C564D;
+      --gold: #D4A359;
+      --gold-soft: rgba(212, 163, 89, 0.16);
+      --ember: #FF5A1F;
+      --border-dark: rgba(255, 255, 255, 0.1);
+      --border-light: rgba(18, 17, 16, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--ember); color: #FFF; }
+    img { display: block; max-width: 100%; }
+
+    /* Warm luxury photo grading — eliminates any cold/blue cast */
+    .warm-grade {
+      filter: sepia(14%) saturate(1.06) contrast(1.04) brightness(0.94);
+    }
+
+    /* Glassmorphic Floating Navbar */
+    .navbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1240px, calc(100% - 32px));
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 22px;
+      background: rgba(14, 14, 16, 0.68);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      transition: background 0.3s ease;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFF;
+    }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #D7D1C6;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--ivory);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--ember), #D94814);
+      color: #FFF;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px rgba(255, 90, 31, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 30px rgba(255, 90, 31, 0.4); }
+    .btn-gold {
+      background: linear-gradient(135deg, #E2B86B, #B88435);
+      color: #0A0A0B;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-1px); }
+
+    /* SECTION 1: FULL-SCREEN CINEMATIC HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 130px 6vw 68px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.04);
+      animation: slowZoom 20s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+    @keyframes slowZoom {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.09); }
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(10,10,11,0.88) 0%, rgba(10,10,11,0.58) 52%, rgba(10,10,11,0.22) 100%),
+        linear-gradient(180deg, rgba(10,10,11,0.45) 0%, rgba(10,10,11,0.12) 45%, rgba(10,10,11,0.96) 100%);
+      z-index: 1;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(48px, 6.2vw, 84px);
+      line-height: 0.98;
+      font-weight: 500;
+      color: #FFF;
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .hero-desc {
+      max-width: 530px;
+      color: #CEC7BC;
+      font-size: 16px;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-glass-stats {
+      background: rgba(16, 16, 19, 0.65);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .h-stat strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: #FFF;
+      line-height: 1.05;
+    }
+    .h-stat strong span { color: var(--gold); }
+    .h-stat small {
+      display: block;
+      font-size: 12px;
+      color: var(--muted-dark);
+      margin-top: 4px;
+    }
+
+    /* COMMON SECTION LAYOUT */
+    section { padding: 100px 6vw; }
+    .container { max-width: 1240px; margin: 0 auto; }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4.4vw, 56px);
+      line-height: 1.05;
+      font-weight: 500;
+    }
+    .sec-title em { color: var(--gold); font-style: italic; }
+    .sec-sub { max-width: 440px; font-size: 14.5px; color: var(--muted-dark); }
+
+    /* SECTION 2: INTERACTIVE FLOOR-BY-FLOOR EXPLORER */
+    .floor-section { background: var(--obsidian-2); border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-dark); }
+    .floor-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+    .floor-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .floor-btn {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 22px 24px;
+      color: var(--ivory);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .floor-btn:hover { border-color: rgba(212, 163, 89, 0.45); background: rgba(255,255,255,0.05); }
+    .floor-btn.active {
+      background: linear-gradient(135deg, rgba(212, 163, 89, 0.16), rgba(255, 90, 31, 0.08));
+      border-color: var(--gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .floor-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .floor-lvl { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .floor-avail { font-size: 11px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 90, 31, 0.16); color: var(--ember); font-weight: 700; }
+    .floor-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #FFF; margin-bottom: 4px; }
+    .floor-meta { font-size: 13px; color: var(--muted-dark); display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .floor-stage {
+      background: var(--obsidian);
+      border: 1px solid var(--border-dark);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .stage-img-wrap {
+      position: relative;
+      height: 330px;
+      overflow: hidden;
+    }
+    .stage-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, opacity 0.35s ease;
+    }
+    .stage-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(10,10,11,0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .stage-body { padding: 26px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
+    .specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .spec-box {
+      background: var(--obsidian-2);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .spec-box small { display: block; font-size: 11px; color: var(--muted-dark); }
+    .spec-box strong { display: block; font-size: 15px; color: #FFF; margin-top: 2px; }
+    .stage-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-dark); }
+    .price-tag { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--gold); font-weight: 600; }
+    .price-tag small { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; color: var(--muted-dark); display: block; margin-top: -4px; }
+
+    /* SECTION 3: INTERACTIVE 360° PANORAMIC ROOM VIEWER */
+    .pano-section { background: var(--obsidian); }
+    .pano-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; justify-content: space-between; }
+    .pano-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pano-tab {
+      background: var(--obsidian-2);
+      border: 1px solid var(--border-dark);
+      color: var(--muted-dark);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pano-tab.active { background: var(--gold); color: #0A0A0B; border-color: var(--gold); }
+    .pano-viewport {
+      position: relative;
+      height: 500px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 163, 89, 0.3);
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+    .pano-viewport:active { cursor: grabbing; }
+    .pano-canvas {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: 50% 50%;
+      transform: scale(1.22);
+      transition: background-image 0.4s ease;
+    }
+    .pano-hud {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .hud-pill {
+      background: rgba(10,10,11,0.74);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #FFF;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hud-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ember); box-shadow: 0 0 12px var(--ember); }
+    .hotspot {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 90, 31, 0.92);
+      border: 2px solid #FFF;
+      color: #FFF;
+      font-weight: 700;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 8px rgba(255, 90, 31, 0.25);
+      transition: transform 0.2s;
+      z-index: 5;
+    }
+    .hotspot:hover { transform: scale(1.12); }
+    .hotspot-tip {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      max-width: 360px;
+      background: rgba(12, 12, 14, 0.86);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      border-radius: 16px;
+      padding: 16px 18px;
+      z-index: 6;
+    }
+    .hotspot-tip small { color: var(--gold); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+    .hotspot-tip h4 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #FFF; margin: 2px 0 4px; }
+    .hotspot-tip p { font-size: 13px; color: #CFC9BE; }
+
+    /* SECTION 4: WARM PEARL IVORY EDITORIAL GALLERY */
+    .ivory-section {
+      background: var(--ivory);
+      color: var(--ink);
+    }
+    .ivory-section .sec-sub { color: var(--muted-light); }
+    .ivory-section .sec-title em { color: var(--ember); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+    }
+    .gal-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 440px;
+      background: #141416;
+    }
+    .gal-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .gal-card:hover img { transform: scale(1.05); }
+    .gal-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px;
+      background: linear-gradient(180deg, transparent, rgba(10,10,11,0.88));
+      color: #FFF;
+    }
+    .gal-caption small { color: var(--gold); letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; font-weight: 700; }
+    .gal-caption h3 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; margin-top: 4px; }
+    .gal-stack { display: flex; flex-direction: column; gap: 24px; }
+    .gal-mini {
+      background: #FFF;
+      border: 1px solid var(--border-light);
+      border-radius: 24px;
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .gal-mini h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 8px; }
+    .gal-mini p { font-size: 14px; color: var(--muted-light); margin-bottom: 16px; }
+    .amenity-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; font-weight: 600; }
+    .amenity-list div { padding: 10px 12px; background: var(--ivory); border-radius: 10px; }
+
+    /* SECTION 5: INTERACTIVE ROI & PAYMENT PLAN CALCULATOR */
+    .calc-section { background: var(--obsidian-2); border-top: 1px solid var(--border-dark); }
+    .calc-card {
+      background: linear-gradient(145deg, #161518, #0D0D0F);
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      border-radius: 28px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .slider-group { margin-bottom: 24px; }
+    .slider-head { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+    .slider-head strong { color: var(--gold); font-size: 16px; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--ember);
+      height: 6px;
+      cursor: pointer;
+    }
+    .calc-results {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .res-box { padding: 14px; background: rgba(10,10,11,0.65); border: 1px solid var(--border-dark); border-radius: 14px; }
+    .res-box small { color: var(--muted-dark); font-size: 11.5px; display: block; }
+    .res-box strong { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: #FFF; display: block; margin-top: 2px; }
+    .res-box.highlight strong { color: var(--gold); }
+
+    /* FOOTER */
+    footer {
+      background: var(--obsidian);
+      border-top: 1px solid var(--border-dark);
+      padding: 44px 6vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--muted-dark);
+    }
+    footer strong { color: #FFF; }
+    .nexeio-credit { color: var(--gold); font-weight: 600; letter-spacing: 0.04em; }
+
+    /* FLOATING 24/7 AI CONCIERGE */
+    .ai-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: linear-gradient(135deg, var(--ember), #C94110);
+      color: #FFF;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 16px 40px rgba(255, 90, 31, 0.4);
+    }
+    .ai-drawer {
+      position: fixed;
+      bottom: 84px;
+      right: 24px;
+      width: min(370px, calc(100vw - 32px));
+      background: rgba(15, 15, 18, 0.94);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(212, 163, 89, 0.38);
+      border-radius: 22px;
+      overflow: hidden;
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+    }
+    .ai-drawer.open { display: flex; }
+    .ai-head {
+      padding: 16px 18px;
+      background: linear-gradient(90deg, #1B1713, #141316);
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ai-head strong { font-size: 14px; color: #FFF; display: block; }
+    .ai-head small { font-size: 11px; color: var(--gold); }
+    .ai-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; }
+    .bubble { padding: 11px 14px; border-radius: 14px; font-size: 13px; line-height: 1.45; max-width: 90%; }
+    .bubble.bot { background: #1E1D21; color: var(--ivory); align-self: flex-start; border: 1px solid var(--border-dark); }
+    .bubble.user { background: var(--ember); color: #FFF; align-self: flex-end; }
+    .ai-quick { padding: 12px 16px 16px; display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--border-dark); }
+    .q-btn {
+      background: rgba(212, 163, 89, 0.14);
+      border: 1px solid rgba(212, 163, 89, 0.4);
+      color: var(--ivory);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .q-btn:hover { background: var(--gold); color: #0A0A0B; }
+
+    /* CUSTOMIZE CLIENT NAME MODAL */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      z-index: 200;
+    }
+    .modal-bg.open { display: grid; }
+    .modal-box {
+      background: var(--obsidian-2);
+      border: 1px solid rgba(212,163,89,0.4);
+      border-radius: 20px;
+      padding: 26px;
+      width: min(420px, 92vw);
+    }
+    .modal-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 8px; }
+    .modal-box p { font-size: 13px; color: var(--muted-dark); margin-bottom: 16px; }
+    .modal-box input {
+      width: 100%;
+      background: var(--obsidian);
+      border: 1px solid var(--border-dark);
+      color: #FFF;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .modal-box input:focus { border-color: var(--ember); }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-inner, .floor-grid, .gallery-grid, .calc-card { grid-template-columns: 1fr; }
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .pano-viewport { height: 380px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING GLASSMORPHIC NAVBAR -->
+  <nav class="navbar">
+    <a href="#" class="brand">
+      <span class="brand-name" id="brandTitle">AURELIA</span>
+      <span class="brand-sub" id="brandCity">RESIDENCES</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#floors">Floor Explorer</a></li>
+      <li><a href="#walkthrough">360° Walkthrough</a></li>
+      <li><a href="#amenities">Architecture</a></li>
+      <li><a href="#calculator">ROI Calculator</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-ghost" onclick="openCustomizer()">✎ Change Client Name</button>
+      <button class="btn-primary" onclick="toggleAI(true)">Private Viewing</button>
+    </div>
+  </nav>
+
+  <!-- SECTION 1: CINEMATIC HERO -->
+  <header class="hero">
+    <img src="assets/hero-tower.jpg" alt="Luxury architectural residence at twilight" class="hero-bg warm-grade" />
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow" id="heroEyebrow">Exclusive Architectural Collection • Private Release</div>
+        <h1>Architecture That <em>Commands Presence</em>.</h1>
+        <p class="hero-desc">
+          An interactive digital residence experience where global investors explore every floor, step inside a 360° panoramic suite, and qualify directly with our 24/7 AI Concierge.
+        </p>
+        <div class="hero-ctas">
+          <a href="#floors" class="btn-gold">Explore Floor by Floor →</a>
+          <a href="#walkthrough" class="btn-ghost" style="padding:12px 22px; font-size:13px;">Launch 360° Walkthrough</a>
+        </div>
+      </div>
+      <div class="hero-glass-stats">
+        <div class="h-stat"><strong>48<span>+</span></strong><small>Private Sky Residences</small></div>
+        <div class="h-stat"><strong>9.2<span>%</span></strong><small>Projected Annual Yield</small></div>
+        <div class="h-stat"><strong>360<span>°</span></strong><small>Interactive Suite Views</small></div>
+        <div class="h-stat"><strong>24<span>/7</span></strong><small>AI Investor Concierge</small></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 2: INTERACTIVE FLOOR-BY-FLOOR EXPLORER -->
+  <section class="floor-section" id="floors">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">01 / Interactive Residence Selector</div>
+          <h2 class="sec-title">Select Your <em>Elevation</em>.</h2>
+        </div>
+        <p class="sec-sub">Click any floor level to inspect live suite architecture, interior photography, payment structure, and remaining private allocations.</p>
+      </div>
+
+      <div class="floor-grid">
+        <div class="floor-selector">
+          <button class="floor-btn active" onclick="setFloor(0, this)">
+            <div class="floor-top">
+              <span class="floor-lvl">Levels 06 – 14</span>
+              <span class="floor-avail">4 Units Left</span>
+            </div>
+            <div class="floor-name">Garden Terrace Residence</div>
+            <div class="floor-meta"><span>2 Bedrooms</span><span>•</span><span>158 m²</span><span>•</span><span>Private Plunge Deck</span></div>
+          </button>
+
+          <button class="floor-btn" onclick="setFloor(1, this)">
+            <div class="floor-top">
+              <span class="floor-lvl">Levels 15 – 28</span>
+              <span class="floor-avail">2 Units Left</span>
+            </div>
+            <div class="floor-name">Panoramic Horizon Suite</div>
+            <div class="floor-meta"><span>3 Bedrooms</span><span>•</span><span>242 m²</span><span>•</span><span>270° Skyline Glass</span></div>
+          </button>
+
+          <button class="floor-btn" onclick="setFloor(2, this)">
+            <div class="floor-top">
+              <span class="floor-lvl">Levels 29 – 32 (Crown)</span>
+              <span class="floor-avail">1 Penthouse Left</span>
+            </div>
+            <div class="floor-name">The Crown Sky Penthouse</div>
+            <div class="floor-meta"><span>4 Bedrooms</span><span>•</span><span>460 m²</span><span>•</span><span>Private Infinity Pool</span></div>
+          </button>
+        </div>
+
+        <div class="floor-stage">
+          <div class="stage-img-wrap">
+            <img id="floorImg" src="assets/suite-living.jpg" alt="Selected residence interior" class="warm-grade" />
+            <div class="stage-badge" id="floorBadge">Levels 06 – 14 • Direct Courtyard &amp; Sunset Aspect</div>
+          </div>
+          <div class="stage-body">
+            <div class="specs-grid" id="floorSpecs">
+              <div class="spec-box"><small>Interior Area</small><strong>158 m²</strong></div>
+              <div class="spec-box"><small>Ceiling Height</small><strong>3.6 Meters</strong></div>
+              <div class="spec-box"><small>Payment Plan</small><strong>50 / 50</strong></div>
+              <div class="spec-box"><small>Est. Net Yield</small><strong style="color:var(--gold);">8.6% / yr</strong></div>
+            </div>
+            <div class="stage-foot">
+              <div class="price-tag" id="floorPrice">$680,000<small>Flexible 4-Year Developer Plan</small></div>
+              <button class="btn-primary" onclick="toggleAI(true)">Reserve Floor Dossier →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE 360° PANORAMIC VIEWER -->
+  <section class="pano-section" id="walkthrough">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">02 / Immersive 360° Experience</div>
+          <h2 class="sec-title">Step Inside Before <em>Handover</em>.</h2>
+        </div>
+        <p class="sec-sub">Drag left or right across the suite to explore the space in panoramic motion, or tap any orange architectural marker to inspect bespoke finishes.</p>
+      </div>
+
+      <div class="pano-controls">
+        <div class="pano-tabs">
+          <button class="pano-tab active" onclick="setRoom(0, this)">Penthouse Grand Salon</button>
+          <button class="pano-tab" onclick="setRoom(1, this)">Sunset Infinity Terrace</button>
+          <button class="pano-tab" onclick="setRoom(2, this)">Master Dining &amp; Gallery</button>
+        </div>
+        <button class="btn-ghost" id="orbitBtn" onclick="toggleOrbit()">Pause Auto-Pan ⏸</button>
+      </div>
+
+      <div class="pano-viewport" id="panoViewport">
+        <div class="pano-canvas warm-grade" id="panoCanvas" style="background-image:url('assets/penthouse-interior.jpg');"></div>
+        <div class="pano-hud">
+          <div class="hud-pill"><span class="hud-dot"></span> LIVE 360° PANORAMA — DRAG LEFT / RIGHT</div>
+          <div class="hud-pill" id="angleReadout">Heading: 180°</div>
+        </div>
+
+        <button class="hotspot" style="top:42%; left:28%;" onclick="showHotspot(0)">+</button>
+        <button class="hotspot" style="top:54%; left:62%;" onclick="showHotspot(1)">+</button>
+        <button class="hotspot" style="top:34%; left:76%;" onclick="showHotspot(2)">+</button>
+
+        <div class="hotspot-tip" id="hotspotTip">
+          <small>Architectural Detail</small>
+          <h4>Book-Matched Italian Travertine</h4>
+          <p>Honed warm ivory stone slabs imported from Tivoli with recessed linear amber illumination across every living gallery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: WARM PEARL IVORY EDITORIAL GALLERY -->
+  <section class="ivory-section" id="amenities">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow" style="color:var(--ember);">03 / Sanctuary &amp; Craft</div>
+          <h2 class="sec-title">Designed for <em>Quiet Luxury</em>.</h2>
+        </div>
+        <p class="sec-sub">Every touchpoint — from private concierge arrival to rooftop twilight thermal pools — is engineered for effortless living.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gal-card">
+          <img src="assets/amenities-terrace.jpg" alt="Private sunset infinity pool terrace" class="warm-grade" />
+          <div class="gal-caption">
+            <small>Private Residents Club</small>
+            <h3>Sunset Infinity Pool &amp; Thermal Pavilion</h3>
+          </div>
+        </div>
+        <div class="gal-stack">
+          <div class="gal-mini">
+            <div>
+              <div class="eyebrow" style="color:var(--ember); margin-bottom:10px;">Signature Privileges</div>
+              <h3>Hotel-Grade Living, Privately Owned.</h3>
+              <p>Curated amenities reserved exclusively for 48 residence owners — zero public foot traffic, 24/7 biometric security, and dedicated valet.</p>
+            </div>
+            <div class="amenity-list">
+              <div>✦ Private Valet &amp; Chauffeur</div>
+              <div>✦ Thermal Spa &amp; Hammam</div>
+              <div>✦ Private Screening Lounge</div>
+              <div>✦ Smart Home Automation</div>
+            </div>
+          </div>
+          <div class="gal-card" style="min-height:220px;">
+            <img src="assets/penthouse-interior.jpg" alt="Penthouse interior craft" class="warm-grade" />
+            <div class="gal-caption">
+              <small>Bespoke Interiors</small>
+              <h3>Smoked Oak &amp; Brushed Bronze</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: INTERACTIVE ROI & PAYMENT CALCULATOR -->
+  <section class="calc-section" id="calculator">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">04 / Investor Intelligence</div>
+          <h2 class="sec-title">Interactive <em>ROI &amp; Payment</em> Planner.</h2>
+        </div>
+        <p class="sec-sub">Adjust budget, down payment, and installment horizon to preview instant numbers tailored to international and local investors.</p>
+      </div>
+
+      <div class="calc-card">
+        <div>
+          <div class="slider-group">
+            <div class="slider-head"><span>Residence Price</span><strong id="valPrice">$1,250,000</strong></div>
+            <input type="range" id="inPrice" min="450000" max="3500000" step="50000" value="1250000" oninput="calcROI()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>Down Payment</span><strong id="valDown">30%</strong></div>
+            <input type="range" id="inDown" min="20" max="60" step="5" value="30" oninput="calcROI()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>Developer Payment Plan</span><strong id="valYears">4 Years</strong></div>
+            <input type="range" id="inYears" min="2" max="7" step="1" value="4" oninput="calcROI()" />
+          </div>
+          <button class="btn-primary" style="margin-top:8px; padding:13px 26px;" onclick="toggleAI(true)">Send Custom Breakdown to WhatsApp →</button>
+        </div>
+
+        <div class="calc-results">
+          <div class="res-box"><small>Initial Down Payment</small><strong id="outDown">$375,000</strong></div>
+          <div class="res-box"><small>Quarterly Installment</small><strong id="outQuarter">$54,688</strong></div>
+          <div class="res-box highlight"><small>Est. Annual Rental Income (8.5%)</small><strong id="outRent">$106,250</strong></div>
+          <div class="res-box highlight"><small>Est. 5-Year Value (+32%)</small><strong id="outValue">$1,650,000</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div><strong id="footerBrand">AURELIA RESIDENCES</strong> — Private Architectural Collection</div>
+    <div class="nexeio-credit">Interactive Experience &amp; AI Systems Crafted by NEXEIO • Build. Automate. Grow.</div>
+  </footer>
+
+  <!-- FLOATING 24/7 AI CONCIERGE -->
+  <button class="ai-fab" onclick="toggleAI()">
+    <span class="hud-dot" style="background:#FFF;"></span>
+    <span>24/7 AI Investor Concierge</span>
+  </button>
+
+  <div class="ai-drawer" id="aiDrawer">
+    <div class="ai-head">
+      <div>
+        <strong id="aiTitle">AURELIA — AI Concierge</strong>
+        <small>Powered by NEXEIO • Replies in &lt; 2 seconds</small>
+      </div>
+      <button class="btn-ghost" style="padding:5px 10px;" onclick="toggleAI(false)">✕</button>
+    </div>
+    <div class="ai-body" id="aiBody">
+      <div class="bubble bot">Welcome. Are you exploring a residence for personal living or high-yield investment?</div>
+    </div>
+    <div class="ai-quick" id="aiQuick">
+      <button class="q-btn" onclick="aiReply('Investment Yield (8.5%+)')">Investment Yield (8.5%+)</button>
+      <button class="q-btn" onclick="aiReply('Private Family Residence')">Private Residence</button>
+      <button class="q-btn" onclick="aiReply('Book Private Viewing')">Book Private Viewing</button>
+    </div>
+  </div>
+
+  <!-- CLIENT NAME CUSTOMIZER MODAL (FOR LIVE SALES DEMOS) -->
+  <div class="modal-bg" id="customModal">
+    <div class="modal-box">
+      <h3>Customize for Any Client</h3>
+      <p>Type any prospect's company or project name below to rebrand this entire interactive showcase live in 1 second:</p>
+      <input type="text" id="clientInput" placeholder="e.g. OUSSAMA PROMOTION or PRIMEDALE DUBAI" />
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn-ghost" onclick="closeCustomizer()">Cancel</button>
+        <button class="btn-primary" onclick="applyClientName()">Apply Live ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. FLOOR EXPLORER
+    var floors = [
+      {
+        img: "assets/suite-living.jpg",
+        badge: "Levels 06 – 14 • Direct Courtyard & Sunset Aspect",
+        specs: [
+          ["Interior Area", "158 m²"],
+          ["Ceiling Height", "3.6 Meters"],
+          ["Payment Plan", "50 / 50"],
+          ["Est. Net Yield", "8.6% / yr"]
+        ],
+        price: "$680,000",
+        sub: "Flexible 4-Year Developer Plan"
+      },
+      {
+        img: "assets/penthouse-interior.jpg",
+        badge: "Levels 15 – 28 • 270° Unobstructed Horizon Views",
+        specs: [
+          ["Interior Area", "242 m²"],
+          ["Ceiling Height", "4.0 Meters"],
+          ["Payment Plan", "40 / 60"],
+          ["Est. Net Yield", "9.1% / yr"]
+        ],
+        price: "$1,250,000",
+        sub: "Post-Handover Payment Option Available"
+      },
+      {
+        img: "assets/amenities-terrace.jpg",
+        badge: "Levels 29 – 32 • Private Elevator & Rooftop Pool",
+        specs: [
+          ["Interior Area", "460 m²"],
+          ["Ceiling Height", "4.8 Meters"],
+          ["Payment Plan", "30 / 70 VIP"],
+          ["Est. Appreciation", "+35% Est."]
+        ],
+        price: "$3,150,000",
+        sub: "Bespoke Turnkey Interior Package Included"
+      }
+    ];
+
+    function setFloor(idx, btn) {
+      document.querySelectorAll('.floor-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = floors[idx];
+      var img = document.getElementById('floorImg');
+      img.style.opacity = '0.35';
+      setTimeout(function() {
+        img.src = f.img;
+        img.style.opacity = '1';
+      }, 160);
+      document.getElementById('floorBadge').textContent = f.badge;
+      document.getElementById('floorSpecs').innerHTML = f.specs.map(function(s, i) {
+        return '<div class="spec-box"><small>' + s[0] + '</small><strong' + (i === 3 ? ' style="color:var(--gold);"' : '') + '>' + s[1] + '</strong></div>';
+      }).join('');
+      document.getElementById('floorPrice').innerHTML = f.price + '<small>' + f.sub + '</small>';
+    }
+
+    // 2. 360 PANORAMIC VIEWER (DRAG + AUTO-ORBIT)
+    var rooms = [
+      "assets/penthouse-interior.jpg",
+      "assets/amenities-terrace.jpg",
+      "assets/suite-living.jpg"
+    ];
+    var hotspots = [
+      { title: "Book-Matched Italian Travertine", desc: "Honed warm ivory stone slabs imported from Tivoli with recessed linear amber illumination across every living gallery." },
+      { title: "Triple-Glazed Acoustic Facade", desc: "Floor-to-ceiling solar-controlled glass reducing exterior sound by 44dB while framing golden-hour skyline views." },
+      { title: "Invisible Smart Climate & Lighting", desc: "Voice & mobile-controlled circadian lighting scenes, concealed linear diffusers, and automated linen drapery." }
+    ];
+    var panPos = 50, dragging = false, startX = 0, autoOrbit = true, orbitDir = 0.04;
+    var canvas = document.getElementById('panoCanvas');
+    var viewport = document.getElementById('panoViewport');
+
+    function updatePan() {
+      if (panPos < 5) { panPos = 5; orbitDir = Math.abs(orbitDir); }
+      if (panPos > 95) { panPos = 95; orbitDir = -Math.abs(orbitDir); }
+      canvas.style.backgroundPosition = panPos.toFixed(2) + '% 50%';
+      document.getElementById('angleReadout').textContent = 'Heading: ' + Math.round(panPos * 3.6) + '°';
+    }
+    function animateOrbit() {
+      if (autoOrbit && !dragging) {
+        panPos += orbitDir;
+        updatePan();
+      }
+      requestAnimationFrame(animateOrbit);
+    }
+    requestAnimationFrame(animateOrbit);
+
+    viewport.addEventListener('mousedown', function(e) { dragging = true; startX = e.clientX; });
+    window.addEventListener('mouseup', function() { dragging = false; });
+    window.addEventListener('mousemove', function(e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      startX = e.clientX;
+      panPos -= dx * 0.14;
+      updatePan();
+    });
+    viewport.addEventListener('touchstart', function(e) { dragging = true; startX = e.touches[0].clientX; });
+    window.addEventListener('touchend', function() { dragging = false; });
+    viewport.addEventListener('touchmove', function(e) {
+      if (!dragging) return;
+      var dx = e.touches[0].clientX - startX;
+      startX = e.touches[0].clientX;
+      panPos -= dx * 0.2;
+      updatePan();
+    });
+
+    function setRoom(idx, btn) {
+      document.querySelectorAll('.pano-tab').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      canvas.style.backgroundImage = "url('" + rooms[idx] + "')";
+    }
+    function toggleOrbit() {
+      autoOrbit = !autoOrbit;
+      document.getElementById('orbitBtn').textContent = autoOrbit ? 'Pause Auto-Pan ⏸' : 'Resume Auto-Pan ▶';
+    }
+    function showHotspot(i) {
+      var h = hotspots[i];
+      document.getElementById('hotspotTip').innerHTML = '<small>Architectural Detail</small><h4>' + h.title + '</h4><p>' + h.desc + '</p>';
+    }
+
+    // 3. LIVE ROI CALCULATOR
+    function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+    function calcROI() {
+      var price = Number(document.getElementById('inPrice').value);
+      var downPct = Number(document.getElementById('inDown').value);
+      var years = Number(document.getElementById('inYears').value);
+      var downAmt = price * (downPct / 100);
+      var remaining = price - downAmt;
+      var quarterly = remaining / (years * 4);
+      var annualRent = price * 0.085;
+      var fiveYrVal = price * 1.32;
+
+      document.getElementById('valPrice').textContent = fmt(price);
+      document.getElementById('valDown').textContent = downPct + '%';
+      document.getElementById('valYears').textContent = years + ' Years';
+      document.getElementById('outDown').textContent = fmt(downAmt);
+      document.getElementById('outQuarter').textContent = fmt(quarterly);
+      document.getElementById('outRent').textContent = fmt(annualRent);
+      document.getElementById('outValue').textContent = fmt(fiveYrVal);
+    }
+    calcROI();
+
+    // 4. INTERACTIVE 24/7 AI CONCIERGE
+    var aiStep = 0;
+    function toggleAI(force) {
+      var d = document.getElementById('aiDrawer');
+      if (typeof force === 'boolean') d.classList.toggle('open', force);
+      else d.classList.toggle('open');
+    }
+    function addMsg(text, who) {
+      var b = document.getElementById('aiBody');
+      var div = document.createElement('div');
+      div.className = 'bubble ' + who;
+      div.textContent = text;
+      b.appendChild(div);
+      b.scrollTop = b.scrollHeight;
+    }
+    function aiReply(choice) {
+      addMsg(choice, 'user');
+      var q = document.getElementById('aiQuick');
+      aiStep++;
+      setTimeout(function() {
+        if (aiStep === 1) {
+          addMsg('Excellent choice. Which residence tier fits your target allocation?', 'bot');
+          q.innerHTML =
+            '<button class="q-btn" onclick="aiReply(\'Garden Suite ($680K)\')">Garden Suite ($680K)</button>' +
+            '<button class="q-btn" onclick="aiReply(\'Panoramic 3BR ($1.25M)\')">Panoramic 3BR ($1.25M)</button>' +
+            '<button class="q-btn" onclick="aiReply(\'Crown Penthouse ($3.15M)\')">Crown Penthouse ($3.15M)</button>';
+        } else if (aiStep === 2) {
+          addMsg('Got it. Would you prefer an in-person private viewing or a live 15-min Zoom walkthrough this week?', 'bot');
+          q.innerHTML =
+            '<button class="q-btn" onclick="aiReply(\'In-Person Private Viewing\')">In-Person Viewing</button>' +
+            '<button class="q-btn" onclick="aiReply(\'Live Zoom Walkthrough\')">Live Zoom Tour</button>';
+        } else {
+          addMsg('✓ Qualified! In production, NEXEIO routes this verified investor brief directly to your sales team on WhatsApp & CRM in under 2 seconds.', 'bot');
+          q.innerHTML = '<button class="q-btn" onclick="resetAI()">↻ Replay Demo</button>';
+        }
+      }, 320);
+    }
+    function resetAI() {
+      aiStep = 0;
+      document.getElementById('aiBody').innerHTML = '<div class="bubble bot">Welcome. Are you exploring a residence for personal living or high-yield investment?</div>';
+      document.getElementById('aiQuick').innerHTML =
+        '<button class="q-btn" onclick="aiReply(\'Investment Yield (8.5%+)\')">Investment Yield (8.5%+)</button>' +
+        '<button class="q-btn" onclick="aiReply(\'Private Family Residence\')">Private Residence</button>' +
+        '<button class="q-btn" onclick="aiReply(\'Book Private Viewing\')">Book Private Viewing</button>';
+    }
+
+    // 5. LIVE CLIENT NAME CUSTOMIZER
+    function openCustomizer() {
+      document.getElementById('customModal').classList.add('open');
+      document.getElementById('clientInput').focus();
+    }
+    function closeCustomizer() {
+      document.getElementById('customModal').classList.remove('open');
+    }
+    function applyClientName() {
+      var val = document.getElementById('clientInput').value.trim();
+      if (!val) return;
+      document.getElementById('brandTitle').textContent = val.toUpperCase();
+      document.getElementById('footerBrand').textContent = val.toUpperCase();
+      document.getElementById('aiTitle').textContent = val.toUpperCase() + ' — AI Concierge';
+      document.getElementById('heroEyebrow').textContent = 'Exclusive Digital Showcase Prepared for ' + val.toUpperCase();
+      closeCustomizer();
+    }
+  </script>
+</body>
+</html>
